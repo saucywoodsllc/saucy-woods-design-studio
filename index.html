@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#30231c">
+<title>Saucy Woods | Design Studio</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --walnut: #30231c;
+  --bronze: #a77b4e;
+  --cream: #f4eee3;
+  --white: #ffffff;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--walnut);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: var(--walnut);
+  color: #d9b58a;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+header h3 {
+  font-weight: normal;
+  letter-spacing: 5px;
+  font-size: 13px;
+}
+
+header p {
+  font-size: 12px;
+  color: #e5d7c4;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #30231c12;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 9px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--walnut);
+  color: white;
+  width: 100%;
+}
+
+.secondary {
+  background: #e9e0d4;
+  color: var(--walnut);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.option {
+  background: #faf8f4;
+  border: 2px solid #e5ded4;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--walnut);
+  font-size: 15px;
+  width: 100%;
+}
+
+.option.selected {
+  border-color: var(--bronze);
+  background: #f0e3d2;
+  box-shadow: 0 0 0 1px var(--bronze);
+}
+
+.option small {
+  display: block;
+  font-size: 12px;
+  font-weight: normal;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.option svg {
+  display: block;
+  width: 100%;
+  height: 125px;
+  margin-bottom: 10px;
+}
+
+.swatch {
+  height: 75px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+  border: 1px solid #00000015;
+}
+
+.wood {
+  height: 85px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0px,
+      #00000012 3px,
+      transparent 6px,
+      #ffffff22 11px,
+      transparent 17px
+    );
+}
+
+label {
+  display: block;
+  margin: 18px 0 7px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cfc6ba;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.dimensions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.navigation {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.progress-track {
+  height: 6px;
+  background: #ded4c7;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0 22px;
+}
+
+#progress {
+  height: 100%;
+  background: var(--bronze);
+  transition: width .3s;
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-weight: normal;
+  margin: 0;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--bronze);
+}
+
+.note {
+  font-size: 12px;
+  color: #776b60;
+}
+
+.summary-row {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  overflow-wrap: anywhere;
+}
+
+.summary-row strong {
+  display: block;
+  font-size: 12px;
+  color: #897461;
+  margin-bottom: 5px;
+}
+
+footer {
+  background: var(--walnut);
+  color: #d9b58a;
+  padding: 25px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+footer a {
+  color: #d9b58a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>SAUCY WOODS</h1>
+  <h3>DESIGN STUDIO</h3>
+  <p>Rooted in Faith. Built with Purpose.</p>
+</header>
+
+<main>
+
+<section id="home" class="panel hero">
+
+  <img src="images/hero.jpg"
+       alt="Custom living room cabinetry concept"
+       onerror="this.style.display='none'">
+
+  <h2>Imagine the possibilities.</h2>
+
+  <p>Your home. Your vision.<br>
+  Our craftsmanship.</p>
+
+  <p>Explore your style and receive a complimentary
+  personalized design concept for your custom
+  cabinetry or furniture project.</p>
+
+  <button class="primary" onclick="start()">
+    Start My Free Design →
+  </button>
+
+  <p class="note">
+    Custom craftsmanship • Friendswood, Texas
+  </p>
+
+</section>
+
+<div id="studio" hidden>
+
+  <div id="stepLabel"></div>
+
+  <div class="progress-track">
+    <div id="progress"></div>
+  </div>
+
+  <form id="designForm">
+
+    <section class="step panel">
+      <h2>What are we building?</h2>
+      <p>Choose your project.</p>
+      <div class="grid" id="projects"></div>
+    </section>
+
+    <section class="step panel">
+      <h2>Find your style</h2>
+      <p>Choose the look that feels like home.</p>
+      <div class="grid" id="styles"></div>
+    </section>
+
+    <section class="step panel">
+      <h2>Choose your cabinet doors</h2>
+      <p>Tap the design you like most.</p>
+      <div class="grid" id="doors"></div>
+    </section>
+
+    <section class="step panel">
+      <h2>Materials & finishes</h2>
+      <p>Choose your preferred material.</p>
+      <div class="grid" id="woods"></div>
+
+      <h2 style="margin-top:30px">
+        Choose your color
+      </h2>
+      <div class="grid" id="colors"></div>
+
+      <p class="note">
+        Colors and grain patterns are illustrative.
+        Final finishes require physical samples.
+      </p>
+    </section>
+
+    <section class="step panel">
+      <h2>Make it yours</h2>
+      <p>Choose your hardware finish.</p>
+      <div class="grid" id="hardware"></div>
+
+      <h2 style="margin-top:30px">
+        Additional features
+      </h2>
+
+      <div id="features"></div>
+    </section>
+
+    <section class="step panel">
+      <h2>Tell us about your space</h2>
+
+      <p>Approximate measurements are fine.
+      Leave blank if you are unsure.</p>
+
+      <div class="dimensions">
+        <div>
+          <label>Width (in.)</label>
+          <input name="Width" type="number"
+                 min="1" placeholder="144">
+        </div>
+        <div>
+          <label>Height (in.)</label>
+          <input name="Height" type="number"
+                 min="1" placeholder="108">
+        </div>
+        <div>
+          <label>Depth (in.)</label>
+          <input name="Depth" type="number"
+                 min="1" placeholder="16">
+        </div>
+      </div>
+
+      <label>Describe your dream project</label>
+
+      <textarea name="Description"
+        placeholder="Tell us about your space,
+        what you envision, and any special
+        details you would like to include.">
+      </textarea>
+
+      <label>Inspiration link (optional)</label>
+      <input name="Inspiration" type="url"
+             placeholder="Pinterest or inspiration URL">
+
+      <p class="note">
+        Room photos can be provided during
+        your design follow-up.
+      </p>
+    </section>
+
+    <section class="step panel">
+      <h2>Plan your project</h2>
+
+      <label>Estimated investment</label>
+
+      <select name="Budget" required>
+        <option value="">Select your budget</option>
+        <option>Under $2,500</option>
+        <option>$2,500 - $5,000</option>
+        <option>$5,000 - $10,000</option>
+        <option>$10,000 - $20,000</option>
+        <option>$20,000 - $35,000</option>
+        <option>$35,000+</option>
+        <option>Not sure yet</option>
+      </select>
+
+      <label>Ideal timeline</label>
+
+      <select name="Timeline" required>
+        <option value="">Select your timeline</option>
+        <option>As soon as possible</option>
+        <option>1 - 3 months</option>
+        <option>3 - 6 months</option>
+        <option>6+ months</option>
+        <option>Just exploring</option>
+      </select>
+    </section>
+
+    <section class="step panel">
+      <h2>Where should we send your design?</h2>
+
+      <label>Full name</label>
+      <input name="Name" autocomplete="name"
+             required>
+
+      <label>Email address</label>
+      <input name="Email" type="email"
+             autocomplete="email" required>
+
+      <label>Phone number (optional)</label>
+      <input name="Phone" type="tel"
+             autocomplete="tel">
+
+      <label>Project ZIP code</label>
+      <input name="ZIP" inputmode="numeric"
+             pattern="[0-9]{5}" required>
+
+      <label class="check">
+        <input type="checkbox" required>
+        I agree to be contacted about my project.
+      </label>
+
+      <p class="note">
+        Your information will be used to respond
+        to your design request. Concept renderings
+        may be AI-assisted and are not construction
+        drawings or final quotes.
+      </p>
+    </section>
+
+    <section class="step panel">
+      <h2>Your personal design board</h2>
+
+      <div id="summary"></div>
+
+      <p class="note">
+        Review your selections before submitting.
+        All designs are subject to final measurements,
+        material availability and pricing.
+      </p>
+
+      <button type="button" class="primary"
+              onclick="submitDesign()">
+        Request My Free Design
+      </button>
+
+      <p id="status" role="status"></p>
+    </section>
+
+    <div class="navigation">
+      <button type="button" class="secondary"
+              onclick="back()">← Back</button>
+
+      <button type="button" class="primary"
+              id="nextButton" onclick="next()">
+        Continue →
+      </button>
+    </div>
+
+  </form>
+</div>
+
+</main>
+
+<footer>
+  SAUCY WOODS LLC<br>
+  Custom Cabinetry & Furniture<br>
+  Former NASA Fabricator<br>
+  Friendswood, Texas<br><br>
+
+  <a href="https://www.instagram.com/saucywoods_llc/">
+    Follow us on Instagram
+  </a>
+
+  <br><br>© 2026 Saucy Woods LLC
+</footer>
+
+<script>
+
+const selections = {};
+let currentStep = 0;
+
+// Add your form service endpoint here later.
+const FORM_ENDPOINT = "";
+
+function makeOptions(id, key, items) {
+  const container = document.getElementById(id);
+
+  items.forEach(item => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "option";
+
+    button.innerHTML =
+      (item.visual || "") +
+      "<strong>" + item.name + "</strong>" +
+      (item.description
+        ? "<small>" + item.description + "</small>"
+        : "");
+
+    button.onclick = () => {
+      selections[key] = item.name;
+
+      container.querySelectorAll(".option")
+        .forEach(el => {
+          el.classList.remove("selected");
+          el.setAttribute("aria-pressed", "false");
+        });
+
+      button.classList.add("selected");
+      button.setAttribute("aria-pressed", "true");
+    };
+
+    button.setAttribute("aria-pressed", "false");
+    container.appendChild(button);
+  });
+}
+
+function doorDrawing(type) {
+  let inside = "";
+
+  if (type === "Shaker") {
+    inside = '<rect x="30" y="30" width="60" height="100" fill="#d5c3a8" stroke="#8c775d" stroke-width="2"/>';
+  }
+
+  if (type === "Slim shaker") {
+    inside = '<rect x="19" y="19" width="82" height="122" fill="#d5c3a8" stroke="#8c775d" stroke-width="2"/>';
+  }
+
+  if (type === "Raised panel") {
+    inside = '<rect x="25" y="25" width="70" height="110" fill="#b9a080" stroke="#8c775d"/><rect x="34" y="34" width="52" height="92" fill="#e4d2b6" stroke="#8c775d" stroke-width="2"/>';
+  }
+
+  if (type === "Reeded") {
+    for (let x = 16; x < 108; x += 8) {
+      inside += '<line x1="' + x + '" y1="12" x2="' + x + '" y2="148" stroke="#9b8061" stroke-width="3"/>';
+    }
+  }
+
+  if (type === "Glass front") {
+    inside = '<rect x="26" y="25" width="68" height="110" fill="#d9e4e4" stroke="#8c775d" stroke-width="3"/><path d="M35 110 L85 45 M35 125 L85 60" stroke="white" stroke-width="3"/>';
+  }
+
+  return '<svg viewBox="0 0 120 160">' +
+    '<rect x="10" y="10" width="100" height="140" rx="2" fill="#e5d3b8" stroke="#8c775d" stroke-width="2"/>' +
+    inside + '</svg>';
+}
+
+makeOptions("projects", "Project", [
+  {name:"Fireplace built-ins", visual:"🔥<br><br>"},
+  {name:"Kitchen cabinetry", visual:"🍽️<br><br>"},
+  {name:"Entertainment center", visual:"📺<br><br>"},
+  {name:"Bookcases", visual:"📚<br><br>"},
+  {name:"Home office", visual:"🖥️<br><br>"},
+  {name:"Mudroom bench", visual:"🧥<br><br>"},
+  {name:"Custom furniture", visual:"🪑<br><br>"},
+  {name:"Other", visual:"✏️<br><br>"}
+]);
+
+makeOptions("styles", "Style", [
+  {name:"Modern", description:"Clean lines and simple details."},
+  {name:"Traditional", description:"Classic and decorative."},
+  {name:"Farmhouse", description:"Warm and inviting."},
+  {name:"Transitional", description:"Modern meets traditional."},
+  {name:"Japandi", description:"Minimal, natural and peaceful."},
+  {name:"Coastal", description:"Light, airy and relaxed."},
+  {name:"Mid-century", description:"Warm wood and retro lines."},
+  {name:"Help me decide"}
+]);
+
+makeOptions("doors", "Door style", [
+  {name:"Shaker", description:"Classic recessed center."},
+  {name:"Flat panel", description:"Smooth and modern."},
+  {name:"Raised panel", description:"Decorative and traditional."},
+  {name:"Slim shaker", description:"Thin, modern framing."},
+  {name:"Reeded", description:"Vertical textured grooves."},
+  {name:"Glass front", description:"Display your favorite pieces."}
+].map(item => ({
+  ...item,
+  visual:doorDrawing(item.name)
+})).concat([{name:"Help me decide"}]));
+
+makeOptions("woods", "Material", [
+  ["White oak","#c5a67c"],
+  ["Walnut","#67432e"],
+  ["Red oak","#bc9274"],
+  ["Maple","#e2cba6"],
+  ["Paint grade","#e8e5df"],
+  ["Mixed materials","#b8a18a"]
+].map(item => ({
+  name:item[0],
+  visual:'<div class="wood" style="background-color:'+item[1]+'"></div>'
+})).concat([{name:"Help me decide"}]));
+
+makeOptions("colors", "Finish", [
+  ["Pure white","#f7f6f0"],
+  ["Warm cream","#e5d9c5"],
+  ["Greige","#b6aa99"],
+  ["Sage green","#929b83"],
+  ["Olive green","#60674c"],
+  ["Navy blue","#26394f"],
+  ["Charcoal","#494a47"],
+  ["Black","#202020"],
+  ["Natural wood","#bc9467"],
+  ["Dark stain","#62432d"]
+].map(item => ({
+  name:item[0],
+  visual:'<div class="swatch" style="background:'+item[1]+'"></div>'
+})).concat([{name:"Custom color"},{name:"Help me decide"}]));
+
+makeOptions("hardware", "Hardware", [
+  ["Brushed brass","#b69a60"],
+  ["Matte black","#292929"],
+  ["Brushed nickel","#b8b9b7"],
+  ["Oil-rubbed bronze","#574238"]
+].map(item => ({
+  name:item[0],
+  visual:'<svg viewBox="0 0 120 90"><rect x="17" y="30" width="86" height="13" rx="4" fill="'+item[1]+'"/><rect x="22" y="40" width="8" height="17" fill="'+item[1]+'"/><rect x="90" y="40" width="8" height="17" fill="'+item[1]+'"/></svg>'
+})).concat([
+  {name:"Integrated pulls"},
+  {name:"Help me decide"}
+]));
+
+const features = [
+  "Integrated LED lighting",
+  "Adjustable shelving",
+  "Soft-close doors and drawers",
+  "Hidden storage",
+  "Floating shelves",
+  "Decorative crown molding",
+  "Pull-out organizers",
+  "Integrated charging stations",
+  "Hidden bookcase door"
+];
+
+features.forEach(feature => {
+  const label = document.createElement("label");
+  label.className = "check";
+
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.name = "Features";
+  input.value = feature;
+
+  label.appendChild(input);
+  label.appendChild(document.createTextNode(feature));
+  document.getElementById("features").appendChild(label);
+});
+
+const steps = document.querySelectorAll(".step");
+
+function start() {
+  document.getElementById("home").hidden = true;
+  document.getElementById("studio").hidden = false;
+  showStep();
+}
+
+function showStep() {
+  steps.forEach((step, index) => {
+    step.classList.toggle("active", index === currentStep);
+  });
+
+  document.getElementById("stepLabel").textContent =
+    "Step " + (currentStep + 1) + " of " + steps.length;
+
+  document.getElementById("progress").style.width =
+    ((currentStep + 1) / steps.length * 100) + "%";
+
+  document.getElementById("nextButton").hidden =
+    currentStep === steps.length - 1;
+
+  if (currentStep === steps.length - 1) {
+    buildSummary();
+  }
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function next() {
+  const requiredSelections = [
+    ["Project"],
+    ["Style"],
+    ["Door style"],
+    ["Material","Finish"],
+    ["Hardware"]
+  ];
+
+  const required = requiredSelections[currentStep] || [];
+
+  if (required.some(key => !selections[key])) {
+    alert("Please make a selection before continuing.");
+    return;
+  }
+
+  const fields = steps[currentStep]
+    .querySelectorAll("input, select, textarea");
+
+  for (const field of fields) {
+    if (!field.reportValidity()) return;
+  }
+
+  if (currentStep < steps.length - 1) {
+    currentStep++;
+    showStep();
+  }
+}
+
+function back() {
+  if (currentStep === 0) {
+    document.getElementById("studio").hidden = true;
+    document.getElementById("home").hidden = false;
+  } else {
+    currentStep--;
+    showStep();
+  }
+}
+
+function getRequest() {
+  const data = {...selections};
+  const formData = new FormData(
+    document.getElementById("designForm")
+  );
+
+  for (const [key,value] of formData.entries()) {
+    if (key === "Features") {
+      data[key] = data[key]
+        ? data[key] + ", " + value
+        : value;
+    } else {
+      data[key] = value.trim();
+    }
+  }
+
+  data["AI Rendering Prompt"] =
+    "Create a photorealistic conceptual cabinetry " +
+    "rendering for Saucy Woods LLC. " +
+    Object.entries(data)
+      .filter(([key]) =>
+        !["Name","Email","Phone","ZIP"].includes(key))
+      .map(([key,value]) => key + ": " + value)
+      .join(". ") +
+    ". Use realistic proportions and construction.";
+
+  return data;
+}
+
+function buildSummary() {
+  const summary = document.getElementById("summary");
+  summary.replaceChildren();
+
+  Object.entries(getRequest()).forEach(([key,value]) => {
+    if (!value || key === "AI Rendering Prompt") return;
+
+    const row = document.createElement("div");
+    row.className = "summary-row";
+
+    const title = document.createElement("strong");
+    title.textContent = key;
+
+    const content = document.createElement("span");
+    content.textContent = value;
+
+    row.append(title,content);
+    summary.appendChild(row);
+  });
+}
+
+async function submitDesign() {
+  const status = document.getElementById("status");
+
+  if (!FORM_ENDPOINT) {
+    status.textContent =
+      "Preview mode: your design is ready, but email " +
+      "submissions have not been connected yet.";
+    return;
+  }
+
+  const button = document.querySelector(
+    'button[onclick="submitDesign()"]'
+  );
+
+  button.disabled = true;
+  status.textContent = "Submitting your request...";
+
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Accept":"application/json"
+      },
+      body:JSON.stringify(getRequest())
+    });
+
+    if (!response.ok) throw new Error("Submission failed");
+
+    status.textContent =
+      "Thank you! Your design request has been received. " +
+      "Saucy Woods LLC will contact you by email.";
+
+  } catch(error) {
+    status.textContent =
+      "Unable to submit. Please try again.";
+    button.disabled = false;
+  }
+}
+
+document.getElementById("designForm")
+  .addEventListener("submit", event => event.preventDefault());
+
+</script>
+
+</body>
+</html>

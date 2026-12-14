@@ -1321,6 +1321,87 @@ updateKitchen();
 })();
 </script>
 <!-- END SAUCY WOODS V2 -->
+<!-- SAUCY WOODS DESIGN STUDIO V3 -->
 
+<style>
+.studio-photo {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ded4c7;
+}
+
+@media (max-width: 480px) {
+  .studio-photo {
+    height: 120px;
+  }
+}
+</style>
+
+<script>
+(function(){
+
+  const materialPhotos = {
+    "White oak": "white-oak.png.PNG",
+    "Walnut": "walnut.png.PNG"
+  };
+
+  const finishPhotos = {
+    "Pure white": "white.png.PNG",
+    "Sage green": "sage.png.PNG",
+    "Navy blue": "navy.png.PNG",
+    "Charcoal": "charcoal.png.PNG"
+  };
+
+  function upgradePhotos(id, photos) {
+
+    const container = document.getElementById(id);
+
+    if (!container) return;
+
+    container.querySelectorAll(".option")
+      .forEach(button => {
+
+        const title = button.querySelector("strong");
+
+        if (!title) return;
+
+        const name = title.textContent.trim();
+        const filename = photos[name];
+
+        if (!filename) return;
+
+        const oldVisual = button.querySelector(
+          ".wood, .swatch"
+        );
+
+        const img = document.createElement("img");
+
+        img.src = "images/" + filename;
+        img.alt = name + " cabinet finish";
+        img.className = "studio-photo";
+        img.loading = "lazy";
+
+        img.onload = function(){
+          if (oldVisual) {
+            oldVisual.replaceWith(img);
+          } else {
+            button.prepend(img);
+          }
+        };
+
+      });
+  }
+
+  upgradePhotos("woods", materialPhotos);
+  upgradePhotos("colors", finishPhotos);
+
+})();
+</script>
+
+<!-- END SAUCY WOODS V3 -->
 </body>
 </html>

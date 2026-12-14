@@ -844,5 +844,483 @@ document.getElementById("designForm")
 
 </script>
 
+<!-- SAUCY WOODS DESIGN STUDIO V2 -->
+<style>
+.kitchen-layouts {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.kitchen-layouts .option svg {
+  height: 75px;
+  margin-bottom: 5px;
+}
+
+.kitchen-diagram {
+  background: #f4eee3;
+  border: 1px solid #ded4c7;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 20px 0;
+}
+
+.kitchen-diagram label {
+  font-size: 12px;
+  margin: 5px 0;
+  text-align: center;
+}
+
+.kitchen-diagram input {
+  padding: 10px 4px;
+  text-align: center;
+  min-width: 0;
+}
+
+.kitchen-top,
+.kitchen-bottom {
+  width: 140px;
+  margin: 8px auto;
+}
+
+.kitchen-middle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.kitchen-side {
+  flex: 0 0 65px;
+  min-width: 0;
+}
+
+.kitchen-drawing {
+  flex: 1;
+  min-width: 0;
+}
+
+.kitchen-drawing svg {
+  width: 100%;
+  display: block;
+}
+
+.kitchen-diagram [hidden],
+#kitchenPlanner[hidden] {
+  display: none !important;
+}
+
+.island-dimensions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+</style>
+
+<script>
+(function(){
+
+const spaceStep = steps[5];
+const originalDimensions =
+  spaceStep.querySelector(".dimensions");
+
+const planner = document.createElement("div");
+planner.id = "kitchenPlanner";
+planner.hidden = true;
+
+planner.innerHTML = `
+  <h3>Choose your kitchen layout</h3>
+  <p class="note">
+    Select the shape that best matches your kitchen.
+  </p>
+
+  <div class="kitchen-layouts"
+       id="kitchenLayouts"></div>
+
+  <input type="hidden"
+         name="Kitchen layout"
+         id="kitchenLayoutValue">
+
+  <div class="kitchen-diagram"
+       id="kitchenMeasurements" hidden>
+
+    <div class="kitchen-top">
+      <label for="wallA">Wall A (inches)</label>
+      <input id="wallA" name="Wall A (in.)"
+             type="number" min="1"
+             step="any" placeholder="144">
+    </div>
+
+    <div class="kitchen-middle">
+
+      <div class="kitchen-side"
+           id="leftWall" hidden>
+        <label for="wallB">Wall B</label>
+        <input id="wallB" name="Wall B (in.)"
+               type="number" min="1"
+               step="any" placeholder="120">
+        <p class="note">Inches</p>
+      </div>
+
+      <div class="kitchen-drawing"
+           id="kitchenDrawing"></div>
+
+      <div class="kitchen-side"
+           id="rightWall" hidden>
+        <label for="wallC" id="rightWallLabel">
+          Wall C
+        </label>
+        <input id="wallC" name="Wall C (in.)"
+               type="number" min="1"
+               step="any" placeholder="120">
+        <p class="note">Inches</p>
+      </div>
+
+    </div>
+
+    <div class="kitchen-bottom"
+         id="bottomWall" hidden>
+      <label for="wallD">Wall B (inches)</label>
+      <input id="wallD" name="Wall B (in.)"
+             type="number" min="1"
+             step="any" placeholder="144">
+    </div>
+
+    <p class="note" style="text-align:center">
+      Top-down view • Not to scale
+    </p>
+  </div>
+
+  <label for="ceilingHeight">Ceiling height</label>
+
+  <select id="ceilingHeight"
+          name="Ceiling height">
+    <option value="">Select ceiling height</option>
+    <option>8 feet (96 inches)</option>
+    <option>9 feet (108 inches)</option>
+    <option>10 feet (120 inches)</option>
+    <option>11 feet (132 inches)</option>
+    <option>12 feet (144 inches)</option>
+    <option>Other</option>
+    <option>Not sure</option>
+  </select>
+
+  <div id="customCeiling" hidden>
+    <label for="ceilingCustom">
+      Ceiling height (inches)
+    </label>
+    <input id="ceilingCustom"
+           name="Custom ceiling height (in.)"
+           type="number" min="1" step="any">
+  </div>
+
+  <label class="check" style="margin-top:15px">
+    <input type="checkbox"
+           id="kitchenIsland"
+           name="Kitchen island"
+           value="Yes">
+    I would like a kitchen island
+  </label>
+
+  <div id="islandSizes" hidden>
+    <div class="island-dimensions">
+      <div>
+        <label for="islandLength">
+          Island length (in.)
+        </label>
+        <input id="islandLength"
+               name="Island length (in.)"
+               type="number" min="1"
+               step="any" placeholder="72">
+      </div>
+      <div>
+        <label for="islandDepth">
+          Island depth (in.)
+        </label>
+        <input id="islandDepth"
+               name="Island depth (in.)"
+               type="number" min="1"
+               step="any" placeholder="36">
+      </div>
+    </div>
+  </div>
+`;
+
+originalDimensions.after(planner);
+
+const el = id => document.getElementById(id);
+
+let kitchenShape = "";
+
+const layouts = [
+  ["Single wall","single"],
+  ["L-shaped — left","left"],
+  ["L-shaped — right","right"],
+  ["U-shaped","u"],
+  ["Galley","galley"],
+  ["Not sure","unknown"]
+];
+
+function drawing(shape, detailed){
+
+  const island =
+    detailed && el("kitchenIsland").checked;
+
+  const val = id => {
+    const value = el(id).value;
+    return value ? Number(value) + '"' : "";
+  };
+
+  let svg = `
+    <svg viewBox="0 0 240 220"
+         xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grain-${shape}-${detailed}"
+          width="14" height="60"
+          patternUnits="userSpaceOnUse">
+          <rect width="14" height="60"
+                fill="#c6a57e"/>
+          <path d="M2 0 Q8 20 3 40 T6 60
+                   M10 0 Q6 20 11 40 T9 60"
+                stroke="#a58158"
+                stroke-width=".7" fill="none"/>
+        </pattern>
+      </defs>`;
+
+  const fill =
+    `url(#grain-${shape}-${detailed})`;
+
+  function cabinet(x,y,w,h){
+    svg += `<rect x="${x}" y="${y}"
+      width="${w}" height="${h}"
+      fill="${fill}" stroke="#765638"
+      stroke-width="1.5"/>`;
+  }
+
+  function line(x1,y1,x2,y2){
+    svg += `<line x1="${x1}" y1="${y1}"
+      x2="${x2}" y2="${y2}"
+      stroke="#765638" stroke-width="1"/>`;
+  }
+
+  function text(x,y,value){
+    svg += `<text x="${x}" y="${y}"
+      text-anchor="middle" font-size="12"
+      font-family="Arial"
+      fill="#60462f">${value}</text>`;
+  }
+
+  if(shape === "unknown"){
+    text(120,110,"Not sure");
+    return svg + "</svg>";
+  }
+
+  cabinet(25,30,190,38);
+
+  for(let x=63;x<215;x+=38){
+    line(x,30,x,68);
+  }
+
+  if(detailed){
+    line(25,20,215,20);
+    line(25,15,25,25);
+    line(215,15,215,25);
+    text(120,12,"A "+val("wallA"));
+  }
+
+  if(shape==="left" || shape==="u"){
+    cabinet(25,68,38,120);
+
+    for(let y=108;y<188;y+=40){
+      line(25,y,63,y);
+    }
+
+    if(detailed){
+      line(15,30,15,188);
+      line(10,30,20,30);
+      line(10,188,20,188);
+      text(44,205,"B "+val("wallB"));
+    }
+  }
+
+  if(shape==="right" || shape==="u"){
+    cabinet(177,68,38,120);
+
+    for(let y=108;y<188;y+=40){
+      line(177,y,215,y);
+    }
+
+    if(detailed){
+      line(225,30,225,188);
+      line(220,30,230,30);
+      line(220,188,230,188);
+      text(196,205,
+        (shape==="right"?"B ":"C ")+val("wallC"));
+    }
+  }
+
+  if(shape==="galley"){
+    cabinet(25,150,190,38);
+
+    for(let x=63;x<215;x+=38){
+      line(x,150,x,188);
+    }
+
+    if(detailed){
+      line(25,198,215,198);
+      line(25,193,25,203);
+      line(215,193,215,203);
+      text(120,214,"B "+val("wallD"));
+    }
+  }
+
+  if(island){
+    cabinet(83,95,74,36);
+    text(120,117,"Island");
+  }
+
+  return svg+"</svg>";
+}
+
+function toggleField(containerId,inputId,visible){
+  el(containerId).hidden = !visible;
+  el(inputId).disabled = !visible;
+}
+
+function updateKitchen(){
+
+  const active =
+    selections["Project"] === "Kitchen cabinetry";
+
+  planner.hidden = !active;
+  originalDimensions.hidden = active;
+
+  originalDimensions.style.display =
+    active ? "none" : "";
+
+  originalDimensions.querySelectorAll("input")
+    .forEach(input => input.disabled = active);
+
+  planner.querySelectorAll("input,select")
+    .forEach(input => input.disabled = !active);
+
+  if(!active) return;
+
+  const known =
+    kitchenShape && kitchenShape !== "unknown";
+
+  el("kitchenMeasurements").hidden = !known;
+  el("wallA").disabled = !known;
+
+  toggleField("leftWall","wallB",
+    kitchenShape==="left" || kitchenShape==="u");
+
+  toggleField("rightWall","wallC",
+    kitchenShape==="right" || kitchenShape==="u");
+
+  toggleField("bottomWall","wallD",
+    kitchenShape==="galley");
+
+  el("rightWallLabel").textContent =
+    kitchenShape==="right" ? "Wall B" : "Wall C";
+
+  el("wallC").name =
+    kitchenShape==="right"
+      ? "Wall B (in.)"
+      : "Wall C (in.)";
+
+  toggleField("customCeiling","ceilingCustom",
+    el("ceilingHeight").value==="Other");
+
+  const island = el("kitchenIsland").checked;
+
+  el("islandSizes").hidden = !island;
+  el("islandLength").disabled = !island;
+  el("islandDepth").disabled = !island;
+
+  if(known){
+    el("kitchenDrawing").innerHTML =
+      drawing(kitchenShape,true);
+  }
+}
+
+layouts.forEach(([name,shape]) => {
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "option";
+  button.setAttribute("aria-pressed","false");
+
+  button.innerHTML =
+    drawing(shape,false) +
+    "<strong>"+name+"</strong>";
+
+  button.onclick = () => {
+
+    if(kitchenShape !== shape){
+      ["wallA","wallB","wallC","wallD"]
+        .forEach(id => el(id).value="");
+    }
+
+    kitchenShape = shape;
+    el("kitchenLayoutValue").value = name;
+
+    el("kitchenLayouts")
+      .querySelectorAll(".option")
+      .forEach(b => {
+        b.classList.remove("selected");
+        b.setAttribute("aria-pressed","false");
+      });
+
+    button.classList.add("selected");
+    button.setAttribute("aria-pressed","true");
+
+    updateKitchen();
+  };
+
+  el("kitchenLayouts").appendChild(button);
+});
+
+["wallA","wallB","wallC","wallD"]
+  .forEach(id => {
+    el(id).addEventListener("input",updateKitchen);
+  });
+
+el("ceilingHeight")
+  .addEventListener("change",updateKitchen);
+
+el("kitchenIsland")
+  .addEventListener("change",updateKitchen);
+
+const previousShowStep = showStep;
+
+showStep = function(){
+  updateKitchen();
+  previousShowStep();
+};
+
+const previousNext = next;
+
+next = function(){
+
+  if(currentStep===5 &&
+     selections["Project"]==="Kitchen cabinetry" &&
+     !kitchenShape){
+
+    alert("Please select your kitchen layout.");
+    return;
+  }
+
+  previousNext();
+};
+
+updateKitchen();
+
+})();
+</script>
+<!-- END SAUCY WOODS V2 -->
+
 </body>
 </html>

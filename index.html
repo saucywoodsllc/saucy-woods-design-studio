@@ -611,7 +611,7 @@ makeOptions("doors", "Door style", [
   {name:"Glass front", description:"Display your favorite pieces."}
 ].map(item => ({
   ...item,
-  visual:doorDrawing(item.name)
+  visual:'<img class="studio-photo" src="images/' + item.name.toLowerCase().replace(/ /g, "-") + '.png.PNG" alt="' + item.name + '">'
 })).concat([{name:"Help me decide"}]));
 
 makeOptions("woods", "Material", [

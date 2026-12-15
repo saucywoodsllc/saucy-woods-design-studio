@@ -593,15 +593,17 @@ makeOptions("projects", "Project", [
   {name:"Other", visual:"✏️<br><br>"}
 ]);
 makeOptions("styles", "Style", [
-  {name:"Modern", description:"Clean lines and simple details."},
-  {name:"Traditional", description:"Classic and decorative."},
-  {name:"Farmhouse", description:"Warm and inviting."},
-  {name:"Transitional", description:"Modern meets traditional."},
-  {name:"Japandi", description:"Minimal, natural and peaceful."},
-  {name:"Coastal", description:"Light, airy and relaxed."},
-  {name:"Mid-century", description:"Warm wood and retro lines."},
-  {name:"Help me decide"}
-]);
+  {name:"Modern", description:"Clean lines and simple details.", file:"modern.PNG"},
+  {name:"Traditional", description:"Classic and decorative.", file:"traditional 2.PNG"},
+  {name:"Farmhouse", description:"Warm and inviting.", file:"farmhouse.PNG"},
+  {name:"Transitional", description:"Modern meets traditional.", file:"Transitional.PNG"},
+  {name:"Japandi", description:"Minimal, natural and peaceful.", file:"Japandi.PNG"},
+  {name:"Coastal", description:"Light, airy and relaxed.", file:"Coastal.PNG"},
+  {name:"Mid-century", description:"Warm wood and retro lines.", file:"mid-century.PNG"}
+].map(item => ({
+  ...item,
+  visual:'<img class="studio-photo" src="images/' + encodeURIComponent(item.file) + '">'
+})).concat([{name:"Help me decide"}]));
 
 makeOptions("doors", "Door style", [
   {name:"Shaker", description:"Classic recessed center."},
